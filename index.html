@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirSource - Apresentação para Investidores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
+        }
+        
+        .slide.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .slide.secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .slide.tertiary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .slide.quaternary {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+        
+        .slide.quinary {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+        
+        .slide.senary {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+        }
+        
+        .slide.septenary {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+        
+        .slide h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .slide h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .slide h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 4rem 2rem;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+        }
+        
+        /* 
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        button {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            border: 2px solid white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 50;
+        }
+        */
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .timeline {
+            position: relative;
+            margin-top: 3rem;
+        }
+        
+        .timeline-item {
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            border-left: 3px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .timeline-item:last-child {
+            border-left: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+        }
+
+        /* Slide 2: compacto para caber todos os cards sem corte */
+        #slide-2 .container {
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
+        }
+
+        #slide-2 h2 {
+            margin-bottom: 1rem;
+        }
+
+        #slide-2 .grid-2 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        #slide-2 .feature-card {
+            padding: 1rem;
+        }
+
+        #slide-2 .icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.35rem;
+        }
+
+        #slide-2 h3 {
+            font-size: 1.05rem;
+        }
+
+        #slide-2 p {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.25;
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                padding: 3rem 1.5rem;
+            }
+            .slide h1 {
+                font-size: 3rem;
+            }
+            .slide h2 {
+                font-size: 2rem;
+            }
+            .slide h3 {
+                font-size: 1.2rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .grid {
+                grid-template-columns: 1fr !important;
+            }
+            .navigation {
+                bottom: 1rem;
+                right: 1rem;
+                gap: 0.5rem;
+            }
+            button {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            .slide-counter {
+                bottom: 1rem;
+                left: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+            .slide h1 {
+                font-size: 2rem;
+            }
+            .slide h2 {
+                font-size: 1.5rem;
+            }
+            .slide h3 {
+                font-size: 1rem;
+            }
+            .icon {
+                font-size: 2rem;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .feature-card {
+                padding: 1.5rem;
+            }
+            .stat-box {
+                padding: 1.5rem;
+            }
+            .grid-2 {
+                gap: 1rem;
+            }
+            .navigation {
+                flex-direction: column;
+                bottom: 1rem;
+                right: 1rem;
+                gap: 0.5rem;
+            }
+            button {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.8rem;
+                width: 100px;
+            }
+            p {
+                font-size: 0.95rem;
+            }
+
+            #slide-2 .grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.75rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 0.75rem;
+            }
+            .slide h1 {
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
+            }
+            .slide h2 {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+            }
+            .icon {
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
+            }
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            .stat-box {
+                padding: 1rem;
+            }
+            .feature-card {
+                padding: 1rem;
+            }
+            .navigation {
+                bottom: 0.5rem;
+                right: 0.5rem;
+            }
+            button {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.7rem;
+                width: auto;
+            }
+
+            #slide-2 .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        @media print {
+            html,
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            body {
+                background: #fff !important;
+            }
+
+            .slide {
+                width: 100%;
+                height: 210mm;
+                min-height: 210mm;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .slide:last-of-type {
+                page-break-after: auto;
+                break-after: auto;
+            }
+
+            .container {
+                max-width: none;
+                width: 100%;
+                padding: 12mm 14mm;
+                box-sizing: border-box;
+            }
+
+            .slide h1 {
+                font-size: 2.2rem;
+            }
+
+            .slide h2 {
+                font-size: 1.7rem;
+                margin-bottom: 1rem;
+            }
+
+            .slide h3 {
+                font-size: 1rem;
+            }
+
+            .icon {
+                font-size: 1.6rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .feature-card {
+                padding: 1rem;
+            }
+
+            .grid-2 {
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            #slide-2 .container {
+                padding: 9mm 12mm;
+            }
+
+            #slide-2 h2 {
+                font-size: 1.6rem;
+                margin-bottom: 0.8rem;
+            }
+
+            #slide-2 .grid-2 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.65rem;
+                margin-top: 0.6rem;
+            }
+
+            #slide-2 .feature-card {
+                padding: 0.75rem;
+            }
+
+            #slide-2 .icon {
+                font-size: 1.3rem;
+                margin-bottom: 0.25rem;
+            }
+
+            #slide-2 h3 {
+                font-size: 0.84rem;
+                line-height: 1.12;
+            }
+
+            #slide-2 p {
+                margin-top: 0.35rem;
+                font-size: 0.72rem !important;
+                line-height: 1.15;
+            }
+
+            p,
+            li {
+                font-size: 0.85rem !important;
+                line-height: 1.25;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+    <!-- Slide 1: Cover -->
+    <div class="slide primary" id="slide-1">
+        <div class="container text-center">
+            <div class="mb-8">
+                <div style="font-size: 5rem; margin-bottom: 1rem;">🎯</div>
+            </div>
+            <h1>AirSource</h1>
+            <p class="text-2xl mb-8 font-light">O Ecossistema Completo para Airsoft</p>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto mb-12">
+                Compra • Venda • Comunidade • Gerenciamento • Eventos
+            </p>
+            <p class="text-lg opacity-75">Apresentação para Investidores</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: O Problema -->
+    <div class="slide secondary" id="slide-2">
+        <div class="container">
+            <h2 class="text-center mb-12">Os Desafios da Comunidade 🔍</h2>
+            <div class="grid-2">
+                <div class="feature-card">
+                    <div class="icon">💰</div>
+                    <h3>Equipamentos com Preço Alto</h3>
+                    <p class="mt-4">Dificuldade em encontrar equipamentos usados e novos com valor acessível</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h3>Comunidade Fragmentada</h3>
+                    <p class="mt-4">Praticantes isolados, dificuldade em encontrar times e outros praticantes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📅</div>
+                    <h3>Eventos Desorganizados</h3>
+                    <p class="mt-4">Nenhuma plataforma centralizada para encontrar eventos e partidas</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏨</div>
+                    <h3>Logística de Grandes Eventos</h3>
+                    <p class="mt-4">Dificuldade em gerenciar alojamentos, alimentação, distribuição de uniformes e orientações</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔧</div>
+                    <h3>Falta de Suporte Técnico</h3>
+                    <p class="mt-4">Dificuldade em encontrar ajuda para manutenção e reparos de equipamentos</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🛍️</div>
+                    <h3>Dispersão de Fornecedores</h3>
+                    <p class="mt-4">Precisa buscar em múltiplos sites e lojas físicas espalhadas</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📍</div>
+                    <h3>Falta de Visibilidade Local</h3>
+                    <p class="mt-4">Difícil descobrir oportunidades, grupos e fornecedores na sua região</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: A Solução -->
+    <div class="slide tertiary" id="slide-3">
+        <div class="container">
+            <h2 class="text-center mb-12">A Solução: AirSource 💡</h2>
+            <p class="text-xl text-center mb-12 max-w-3xl mx-auto">
+                <strong>Uma plataforma all-in-one</strong> que resolve cada desafio da comunidade de airsoft
+            </p>
+            <div class="grid-2">
+                <div class="feature-card">
+                    <div class="icon">🏪</div>
+                    <h3>Marketplace P2P</h3>
+                    <p class="mt-4">Compra e venda de equipamentos usados e novos com preços competitivos, sem intermediários</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h3>Comunidade & Times</h3>
+                    <p class="mt-4">Diretório geolocalizado de times, grupos e praticantes para conectar comunidade</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔍</div>
+                    <h3>Busca Localizada</h3>
+                    <p class="mt-4">Filtros geográficos para encontrar equipamentos, times e oportunidades na sua região</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📅</div>
+                    <h3>Organização de Eventos</h3>
+                    <p class="mt-4">Criação e gerenciamento centralizado de torneios, partidas e competições</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏨</div>
+                    <h3>Logística de Eventos</h3>
+                    <p class="mt-4">App para operador gerenciar alojamentos, alimentação, uniformes e orientações em tempo real</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔧</div>
+                    <h3>Hub de Suporte & Manutenção</h3>
+                    <p class="mt-4">Conecta praticantes com profissionais e serviços de reparos e manutenção</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Mercado -->
+    <div class="slide quaternary" id="slide-4">
+        <div class="container">
+            <h2 class="text-center mb-12">O Mercado 📊</h2>
+            <div class="grid-2 mb-8">
+                <div class="stat-box">
+                    <span class="stat-number">50K+</span>
+                    <p class="text-lg mt-2">Praticantes no Brasil</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">$2B</span>
+                    <p class="text-lg mt-2">Mercado Anual Global</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">30%</span>
+                    <p class="text-lg mt-2">Crescimento Anual</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">18-45</span>
+                    <p class="text-lg mt-2">Faixa Etária Principal</p>
+                </div>
+            </div>
+            <p class="text-center text-lg mt-8 max-w-3xl mx-auto">
+                Mercado em crescimento com alta demanda por soluções digitais. Comunidade engajada e disposta a gastar em experiências e equipamentos.
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 5: Ecossistema de Features -->
+    <div class="slide quinary" id="slide-5">
+        <div class="container">
+            <h2 class="text-center mb-8">Ecossistema Completo 🌐</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="feature-card">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem;">🛍️ Marketplace Premium</h3>
+                    <ul class="mt-2 space-y-1 text-xs">
+                        <li>✓ Listagem com fotos e vídeos</li>
+                        <li>✓ Sistema de avaliação</li>
+                        <li>✓ Busca com filtros geográficos</li>
+                        <li>✓ Chat integrado</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem;">👥 Social & Community</h3>
+                    <ul class="mt-2 space-y-1 text-xs">
+                        <li>✓ Perfil com histórico de partidas</li>
+                        <li>✓ Sistema de amigos</li>
+                        <li>✓ Diretório de times</li>
+                        <li>✓ Notificações em tempo real</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem;">⚙️ Team Management</h3>
+                    <ul class="mt-2 space-y-1 text-xs">
+                        <li>✓ Dashboard administrativo</li>
+                        <li>✓ Gestão de membros</li>
+                        <li>✓ Agenda de treinos</li>
+                        <li>✓ Ranking e estatísticas</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem;">📅 Event Management</h3>
+                    <ul class="mt-2 space-y-1 text-xs">
+                        <li>✓ Criação de torneios</li>
+                        <li>✓ Sistema de inscrição</li>
+                        <li>✓ Agendamento automático</li>
+                        <li>✓ Pontuação em tempo real</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Stack Técnico -->
+    <div class="slide senary" id="slide-6">
+        <div class="container">
+            <h2 class="text-center mb-12">Stack Tecnológico 🛠️</h2>
+            <p class="text-center mb-8 text-lg">Infraestrutura moderna, escalável e pronta para produção</p>
+            
+            <div class="grid grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl mb-4">Frontend</h3>
+                    <div class="space-y-2">
+                        <p>• <strong>Angular 18</strong> - Framework robusto</p>
+                        <p>• <strong>TypeScript Strict</strong> - Type safety</p>
+                        <p>• <strong>Tailwind CSS</strong> - Design responsivo</p>
+                        <p>• <strong>RxJS</strong> - State management</p>
+                        <p>• <strong>WebSockets</strong> - Comunicação em tempo real</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl mb-4">Backend</h3>
+                    <div class="space-y-2">
+                        <p>• <strong>Laravel 11</strong> - Framework robusto</p>
+                        <p>• <strong>PHP 8.3</strong> - Linguagem moderna</p>
+                        <p>• <strong>PostgreSQL</strong> - DB escalável</p>
+                        <p>• <strong>JWT Auth</strong> - Segurança avançada</p>
+                        <p>• <strong>Redis Cache</strong> - Performance</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-xl mb-4 text-center">Infraestrutura</h3>
+                <div class="text-center space-y-2">
+                    <p>• <strong>Docker & Docker Compose</strong> - Containerização</p>
+                    <p>• <strong>Cloud Ready</strong> - Railway, Render, Azure compatible</p>
+                    <p>• <strong>CI/CD</strong> - Deployment automatizado</p>
+                    <p>• <strong>Microservices Ready</strong> - Arquitetura preparada para escalabilidade</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Plataformas -->
+    <div class="slide septenary" id="slide-7">
+        <div class="container">
+            <h2 class="text-center mb-12 text-gray-800">Multi-Plataforma 📱</h2>
+            <div class="grid-2">
+                <div class="feature-card bg-white bg-opacity-60 text-gray-800">
+                    <div class="icon">💻</div>
+                    <h3>Web Desktop</h3>
+                    <p class="mt-4">Interface completa para navegador, otimizada para gerenciamento e busca</p>
+                </div>
+                <div class="feature-card bg-white bg-opacity-60 text-gray-800">
+                    <div class="icon">📱</div>
+                    <h3>Aplicativo Mobile</h3>
+                    <p class="mt-4">Acesso rápido, notificações push e mensagens em tempo real</p>
+                </div>
+                <div class="feature-card bg-white bg-opacity-60 text-gray-800">
+                    <div class="icon">📊</div>
+                    <h3>Admin Dashboard</h3>
+                    <p class="mt-4">Painel de controle para moderadores, análise de dados e gerenciamento</p>
+                </div>
+                <div class="feature-card bg-white bg-opacity-60 text-gray-800">
+                    <div class="icon">🔗</div>
+                    <h3>API Pública</h3>
+                    <p class="mt-4">Integração com terceiros e partners para expansão do ecossistema</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Modelos de Receita -->
+    <div class="slide primary" id="slide-8">
+        <div class="container">
+            <h2 class="text-center mb-12">Modelos de Receita 💰</h2>
+            <div class="space-y-6">
+                <div class="feature-card">
+                    <h3>📲 Comissão por Transação</h3>
+                    <p class="mt-2">5-8% em cada venda do marketplace (alinhado com OLX/Mercado Livre)</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⭐ Premium Membership</h3>
+                    <p class="mt-2">Plano premium para times: $9.99/mês com features avançadas</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎪 Eventos & Torneios</h3>
+                    <p class="mt-2">Plataforma de inscrição para eventos com comissão por evento</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🤝 Publicidade & Parceiros</h3>
+                    <p class="mt-2">Espaço para marcas de airsoft se anunciarem para comunidade</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔍 Dados & Analytics</h3>
+                    <p class="mt-2">Relatórios de mercado para pesquisa e marcas interessadas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Vantagens Competitivas -->
+    <div class="slide secondary" id="slide-9">
+        <div class="container">
+            <h2 class="text-center mb-12">Vantagens Competitivas ⚡</h2>
+            <div class="space-y-4">
+                <div class="feature-card">
+                    <h3>🎯 Especialização Vertical</h3>
+                    <p class="mt-2">Focada 100% em airsoft, não é marketplace genérico</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌍 Geolocalização Inteligente</h3>
+                    <p class="mt-2">Sistema de busca por região e proximidade implementado</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚙️ Gerenciamento de Times</h3>
+                    <p class="mt-2">Recurso único que nenhum competidor oferece de forma integrada</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💬 Comunicação em Tempo Real</h3>
+                    <p class="mt-2">WebSockets implementados para chat, notificações e atualizações</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚀 Análise de Tendências</h3>
+                    <p class="mt-2">Sistema de trending categories por região já implementado</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Roadmap -->
+    <div class="slide tertiary" id="slide-10">
+        <div class="container">
+            <h2 class="text-center mb-12">Roadmap 🗺️</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Q2 2026 - MVP Launch</h3>
+                    <p class="mt-2">Marketplace + Community + Chat em produção</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Q3 2026 - Mobile App</h3>
+                    <p class="mt-2">Apps iOS/Android nativos com notificações push</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Q4 2026 - Social Features</h3>
+                    <p class="mt-2">Feed social, stories, live streaming de partidas</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Q1 2027 - Monetização Avançada</h3>
+                    <p class="mt-2">Premium features, advertising, API para partners</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3>Q2 2027 - Expansão Regional</h3>
+                    <p class="mt-2">Suporte para América Latina, campanha marketing agressivo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Tração & Métricas -->
+    <div class="slide quaternary" id="slide-11">
+        <div class="container">
+            <h2 class="text-center mb-12">Tração Esperada 📈</h2>
+            <p class="text-center mb-8 text-lg">Projeções conservadoras para 12 meses pós-launch</p>
+            <div class="grid-2 mb-8">
+                <div class="stat-box">
+                    <span class="stat-number">10K+</span>
+                    <p class="text-lg mt-2">Usuários Registrados</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">2K+</span>
+                    <p class="text-lg mt-2">Transações Mensais</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">$50K</span>
+                    <p class="text-lg mt-2">ARR Projetado</p>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">15%</span>
+                    <p class="text-lg mt-2">Conversão de Visitantes</p>
+                </div>
+            </div>
+            <p class="text-center text-sm mt-8 opacity-90">
+                * Baseado em benchmarks de marketplaces verticais similares
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 12: Use of Funds - COMENTADO PARA FUTURO USO
+    <div class="slide quinary" id="slide-12">
+        <div class="container">
+            <h2 class="text-center mb-12">Uso dos Investimentos 💵</h2>
+            <p class="text-center mb-8 text-lg">Rodada Seed: $150K - Visão de 18 meses</p>
+            <div class="space-y-4">
+                <div class="feature-card">
+                    <h3>💻 Desenvolvimento (50%)</h3>
+                    <p class="mt-2">$75K - Melhorias, escalabilidade, mobile app nativo</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📢 Marketing (30%)</h3>
+                    <p class="mt-2">$45K - Growth hacking, influencers, eventos airsoft</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👥 Operações (15%)</h3>
+                    <p class="mt-2">$22.5K - Moderação, suporte, partnerships</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Administrativo (5%)</h3>
+                    <p class="mt-2">$7.5K - Legal, compliance, ferramentas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    -->
+
+    <!-- Slide 12: Por Que Agora? (renumerado de 13) -->
+    <div class="slide senary" id="slide-12">
+        <div class="container">
+            <h2 class="text-center mb-12">Por Que Agora? ⏰</h2>
+            <div class="space-y-6">
+                <div class="feature-card">
+                    <h3>📱 Crescimento de Digital</h3>
+                    <p class="mt-2">Comunidade de airsoft está cada vez mais online e conectada</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌱 Mercado em Expansão</h3>
+                    <p class="mt-2">Airsoft cresce 25-30% ao ano, especialmente no Brasil</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚫 Vácuo no Mercado</h3>
+                    <p class="mt-2">Não existe plataforma integrada e especializada em airsoft</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✅ MVP Pronto</h3>
+                    <p class="mt-2">Produto já em produção, validação de mercado possível imediatamente</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Primeira Mover</h3>
+                    <p class="mt-2">Oportunidade de ser o Mercado Livre/OLX do airsoft</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Finalizando (renumerado de 14) -->
+    <div class="slide primary" id="slide-13">
+        <div class="container text-center">
+            <div class="mb-12">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🎯</div>
+                <h2 class="mb-8">Somos AirSource</h2>
+            </div>
+            
+            <div class="space-y-8 max-w-3xl mx-auto mb-12">
+                <div class="feature-card" style="background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.3);">
+                    <p class="text-2xl font-semibold mb-3">🎯 VISÃO</p>
+                    <p class="text-lg">Ser a plataforma global número 1 para a comunidade de airsoft, onde praticantes de qualquer nível encontram tudo que precisam para viver sua paixão.</p>
+                </div>
+                
+                <div class="feature-card" style="background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.3);">
+                    <p class="text-2xl font-semibold mb-3">🚀 MISSÃO</p>
+                    <p class="text-lg">Conectar, equipar e capacitar a comunidade de airsoft através de uma plataforma digital integrada que elimina barreiras e cria oportunidades infinitas.</p>
+                </div>
+                
+                <div class="feature-card" style="background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.3);">
+                    <p class="text-2xl font-semibold mb-3">💡 VALORES</p>
+                    <p class="text-lg"><strong>Comunidade</strong> • <strong>Inovação</strong> • <strong>Confiança</strong> • <strong>Acessibilidade</strong></p>
+                    <p class="text-sm mt-3 opacity-90">Unindo praticantes, inovando constantemente, mantendo integridade e tornando airsoft acessível para todos.</p>
+                </div>
+            </div>
+            
+            <p class="text-2xl font-semibold mt-12 mb-4">
+                🔥 "Tudo que você precisa para viver sua paixão por airsoft"
+            </p>
+            
+            <p class="text-lg opacity-90 mb-8">
+                Vamos transformar o airsoft digital juntos?
+            </p>
+
+            <p class="text-base opacity-90 mb-6">
+                Arthur Lima - Especialista em desenvolvimento de sistema e gestão de tecnologia
+            </p>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="https://wa.me/5575992639451?text=Olá%20Arthur!%20Gostaria%20de%20conversar%20sobre%20o%20AirSource" target="_blank" style="display: inline-block; padding: 1rem 2rem; font-size: 1.1rem; border: 2px solid white; background: rgba(255, 255, 255, 0.1); color: white; border-radius: 50px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; text-decoration: none;" onmouseover="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'">
+                    💬 Vamos Conversar no WhatsApp
+                </a>
+                <a href="https://www.linkedin.com/in/arthur-amorim-2b0774140/" target="_blank" style="display: inline-block; padding: 1rem 2rem; font-size: 1.1rem; border: 2px solid white; background: rgba(255, 255, 255, 0.1); color: white; border-radius: 50px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; text-decoration: none;" onmouseover="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.transform='scale(1)'">
+                    💼 Ver LinkedIn
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação Removida - Use scroll da página
+    <div class="navigation">
+        <button @click="previousSlide()" class="hover:bg-white hover:text-black">← Anterior</button>
+        <button @click="nextSlide()" class="hover:bg-white hover:text-black">Próximo →</button>
+    </div>
+
+    <div class="slide-counter" x-text="`Slide ${currentSlide} de ${totalSlides}`"></div>
+    -->
+
+    <!-- JavaScript de Navegação Desativado - Use scroll da página
+    <script>
+        function presentation() {
+            return {
+                currentSlide: 1,
+                totalSlides: 13,
+                
+                nextSlide() {
+                    if (this.currentSlide < this.totalSlides) {
+                        this.currentSlide++;
+                        this.scrollToSlide();
+                    }
+                },
+                
+                previousSlide() {
+                    if (this.currentSlide > 1) {
+                        this.currentSlide--;
+                        this.scrollToSlide();
+                    }
+                },
+                
+                scrollToSlide() {
+                    const slide = document.getElementById(`slide-${this.currentSlide}`);
+                    if (slide) {
+                        slide.scrollIntoView({ behavior: 'smooth' });
+                    }
+                },
+                
+                init() {
+                    document.addEventListener('keydown', (e) => {
+                        if (e.key === 'ArrowRight' || e.key === ' ') {
+                            this.nextSlide();
+                        } else if (e.key === 'ArrowLeft') {
+                            this.previousSlide();
+                        }
+                    });
+                }
+            }
+        }
+    </script>
+    -->
+</body>
+</html>
